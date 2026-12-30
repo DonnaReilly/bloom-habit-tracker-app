@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom — Daily Habit &amp; Mood Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="bloom-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7.5" r="3.5" fill="#fff" opacity="0.9"/><circle cx="16.3" cy="10.8" r="3.5" fill="#fff" opacity="0.85"/><circle cx="14.6" cy="15.8" r="3.5" fill="#fff" opacity="0.8"/><circle cx="9.4" cy="15.8" r="3.5" fill="#fff" opacity="0.8"/><circle cx="7.7" cy="10.8" r="3.5" fill="#fff" opacity="0.85"/><circle cx="12" cy="12" r="2.6" fill="#FDE047"/></svg>
+        </span>
+        <div>
+          <span class="brand-name">Bloom</span>
+          <span class="brand-sub">Mindful Habits &amp; Mood Journal</span>
+        </div>
+      </div>
+      <button class="btn btn-plum" id="add-habit-btn">+ New Habit</button>
+    </header>
+
+    <nav class="seg-tabs" aria-label="Views">
+      <button class="seg-tab active" data-view="today">Today</button>
+      <button class="seg-tab" data-view="calendar">Mood Calendar</button>
+      <button class="seg-tab" data-view="insights">Insights</button>
+    </nav>
+
+    <main class="main">
+      <!-- TODAY -->
+      <section id="view-today" class="view active">
+        <div class="today-grid">
+          <article class="card ring-panel">
+            <div id="habit-ring" role="img" aria-label="Daily habit completion ring"></div>
+            <div>
+              <h1 id="habit-headline">0 of 0 habits done</h1>
+              <p class="muted">Small consistent steps build lasting momentum.</p>
+              <div class="streak-tag" id="best-streak">Best streak: 14 days</div>
+            </div>
+          </article>
+
+          <article class="card mood-card">
+            <h2>How are you feeling today?</h2>
+            <div class="mood-row" id="mood-picker" role="radiogroup" aria-label="Select today's mood"></div>
+            <div class="journal-row">
+              <input type="text" id="mood-note" placeholder="Add a quick gratitude or reflection note..." aria-label="Daily reflection note" />
+              <button class="btn btn-plum btn-sm" id="save-note-btn">Save</button>
+            </div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Daily Habits</h2>
+            <span class="muted">Tap to complete &amp; extend streak</span>
+          </div>
+          <div id="habit-list" class="habit-list"></div>
+        </article>
+      </section>
+
+      <!-- MOOD CALENDAR -->
+      <section id="view-calendar" class="view">
+        <article class="card">
+          <div class="card-head">
+            <div><h2>December 2026 Mood Calendar</h2><p class="muted">Click any day to cycle its mood colour</p></div>
+            <div class="mood-legend" id="mood-legend"></div>
+          </div>
+          <div class="cal-weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </article>
+      </section>
+
+      <!-- INSIGHTS -->
+      <section id="view-insights" class="view">
+        <div class="insights-grid">
+          <article class="card">
+            <h2>14-Day Mood Trend</h2>
+            <p class="muted">Daily check-in score (1 = Low, 5 = Radiant)</p>
+            <div id="mood-chart" class="chart-host" role="img" aria-label="14-day mood trend line chart"></div>
+          </article>
+          <article class="card">
+            <h2>Habit Consistency</h2>
+            <p class="muted">Active streaks across your routine</p>
+            <div id="consistency-bars" class="bars-list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Bloom Habit &amp; Mood Demo · Saved locally in browser</span>
+      <a href="https://donnareilly.site" target="_blank" rel="noopener">Designed &amp; built by Donna Reilly · donnareilly.site</a>
+    </footer>
+  </div>
+
+  <dialog id="habit-modal" class="modal" aria-labelledby="hm-title">
+    <form method="dialog" id="habit-form" class="modal-card">
+      <div class="modal-head">
+        <h2 id="hm-title">Add Daily Habit</h2>
+        <button type="button" class="close-x" data-close aria-label="Close">&times;</button>
+      </div>
+      <label>Habit Name<input type="text" id="h-name" required placeholder="e.g. Read 20 pages before bed" /></label>
+      <label>Category
+        <select id="h-cat">
+          <option value="Mindfulness">Mindfulness</option>
+          <option value="Movement">Movement</option>
+          <option value="Learning">Learning</option>
+          <option value="Health">Health</option>
+        </select>
+      </label>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-soft" data-close>Cancel</button>
+        <button type="submit" class="btn btn-plum">Add Habit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
